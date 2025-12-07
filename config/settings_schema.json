@@ -1216,6 +1216,61 @@
     ]
   },
   {
+    "name": "t:settings_schema.shipping_bar.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_shipping_progress_bar",
+        "label": "t:settings_schema.shipping_bar.settings.enable_shipping_progress_bar.label",
+        "default": false
+      },
+      {
+        "type": "number",
+        "id": "standard_free_shipping_threshold",
+        "label": "t:settings_schema.shipping_bar.settings.standard_free_shipping_threshold.label",
+        "default": 100
+      },
+      {
+        "type": "number",
+        "id": "express_free_shipping_threshold",
+        "label": "t:settings_schema.shipping_bar.settings.express_free_shipping_threshold.label",
+        "default": 250
+      },
+      {
+        "type": "color",
+        "id": "shipping_progress_bar_color",
+        "label": "t:settings_schema.shipping_bar.settings.shipping_progress_bar_color.label",
+        "default": "#cccccc"
+      },
+      {
+        "type": "range",
+        "id": "upsell_product_limit",
+        "label": "t:settings_schema.shipping_bar.settings.upsell_product_limit.label",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "select",
+        "id": "cart_upsell_source",
+        "label": "t:settings_schema.shipping_bar.settings.cart_upsell_source.label",
+        "options": [
+          {
+            "value": "recommendations",
+            "label": "Automatic recommendations"
+          },
+          {
+            "value": "complementary",
+            "label": "Complementary products"
+          }
+        ],
+        "default": "complementary",
+        "info": "Automatic recommendations use the customer’s current cart items to suggest products. Complementary suggestions come from the complementary products you set in the Shopify Search & Discovery app.."
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.badges.name",
     "settings": [
       {

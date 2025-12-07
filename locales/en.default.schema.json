@@ -370,6 +370,29 @@
           "label": "Vertical space"
         }
       }
+    },
+    "shipping_bar": {
+      "name": "Shipping Bar",
+      "settings": {
+        "enable_shipping_progress_bar": {
+          "label": "Show Shipping Bar in Cart Drawer"
+        },
+        "standard_free_shipping_threshold": {
+          "label": "Free Standard Shipping value"
+        },
+        "express_free_shipping_threshold": {
+          "label": "Free Express Shipping value"
+        },
+        "shipping_progress_bar_color": {
+          "label": "Progress Bar Color"
+        },
+        "upsell_product_limit": {
+          "label": "Product count"
+        },
+        "cart_upsell_source": {
+          "label": "Cart Upsell Type"
+        }
+      }
     }
   },
   "sections": {

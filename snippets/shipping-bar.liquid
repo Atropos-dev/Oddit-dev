@@ -1,0 +1,142 @@
+{%- assign free_shipping_bar_color = settings.shipping_progress_bar_color -%}
+{%- assign standard_free_shipping_threshold_cents = settings.standard_free_shipping_threshold | times: 100 -%}
+{%- assign express_free_shipping_threshold_cents  = settings.express_free_shipping_threshold  | times: 100 -%}
+{%- assign cart_total_cents = cart.total_price -%}
+{%- assign standard_threshold_remaining_cents = standard_free_shipping_threshold_cents | minus: cart_total_cents -%}
+{%- assign express_threshold_remaining_cents = express_free_shipping_threshold_cents  | minus: cart_total_cents -%}
+
+{%- assign progress_percentage = cart_total_cents | times: 100 | divided_by: express_free_shipping_threshold_cents -%}
+{%- assign standard_threshold_position = standard_free_shipping_threshold_cents | times: 100 | divided_by: express_free_shipping_threshold_cents -%}
+
+<div class="free-shipping-banner">
+  <p class="free-shipping-message">
+    {% if standard_threshold_remaining_cents > 0 %}
+      <span class="free-shipping-message__highlight">
+        Add {{ standard_threshold_remaining_cents | money }}
+        {{ 'sections.cart.free_shipping_text.standard_unlock' | t }}
+      </span>
+    {% elsif express_threshold_remaining_cents > 0 %}
+      <span class="free-shipping-message__highlight">
+        Add {{ express_threshold_remaining_cents | money }}
+        {{ 'sections.cart.free_shipping_text.express_unlock' | t }}
+      </span>
+    {% elsif express_threshold_remaining_cents <= 0 %}
+      <span>{{ 'sections.cart.free_shipping_text.shipping_message' | t }}</span>
+    {% endif %}
+  </p>
+
+  <div class="free-shipping-progress">
+    <div
+      class="free-shipping-tier free-shipping-tier--standard {% if standard_threshold_remaining_cents <= 0 %} free-shipping-tier--reached {% endif %}">
+      {{ 'icon-shipping.svg' | inline_asset_content }}
+      <span class="free-shipping-label free-shipping-label--standard">
+        {{ 'sections.cart.free_shipping_text.free_standard_text' | t }}
+      </span>
+    </div>
+
+    <div class="free-shipping-progress__fill" data-progress="loading">
+      <span></span>
+    </div>
+
+    <div
+      class="free-shipping-tier free-shipping-tier--express {% if express_threshold_remaining_cents <= 0 %} free-shipping-tier--reached {% endif %}">
+      {{ 'icon-shipping.svg' | inline_asset_content }}
+      <span class="free-shipping-label free-shipping-label--express">
+        {{ 'sections.cart.free_shipping_text.free_express_text' | t }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .free-shipping-banner {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.5rem 4rem 1.5rem;
+    border-top: 1px solid #D9DAD9;
+    border-bottom: 1px solid #D9DAD9;
+  }
+
+  .free-shipping-progress {
+    background-color: #CCCCCC;
+    display: flex;
+    height: 5px;
+    width: 100%;
+    position: relative;
+    align-items: center;
+  }
+
+  .free-shipping-progress__fill {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    background-color: {{ free_shipping_bar_color }};
+    background-image: repeating-linear-gradient(
+      to left,
+      {{ free_shipping_bar_color }},
+      {{ free_shipping_bar_color | color_lighten: 10 }},
+      {{ free_shipping_bar_color | color_lighten: 20 }}
+    );
+    box-shadow: 0 5px 5px -6px {{ free_shipping_bar_color }};
+    border-radius: 0.75em;
+    height: 100%;
+    transition: 1s ease 0.3s;
+    max-width: 100%;
+    width: {{ progress_percentage }}%;
+  }
+
+  .free-shipping-tier {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 20px;
+    background-color: #CCCCCC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .free-shipping-tier--standard {
+    left: {{ standard_threshold_position }}%;
+  }
+
+  .free-shipping-tier--express {
+    right: 0;
+  }
+
+  .free-shipping-progress::before {
+    content: ' ';
+  }
+
+  .free-shipping-tier--reached {
+    background-color: #000;
+    transition: 1s ease 0.7s;
+  }
+
+  .free-shipping-label {
+    position: absolute;
+    top: 20px;
+    width: max-content;
+    font-style: italic;
+    font-size: 11px;
+    font-family: "Proxima";
+  }
+
+  .free-shipping-label--express {
+    right: 0;
+  }
+
+  .free-shipping-message {
+    line-height: 140%;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .free-shipping-message__highlight {
+    font-family: "Proxima";
+    font-size: 15px;
+    font-weight: 300;
+  }
+</style>

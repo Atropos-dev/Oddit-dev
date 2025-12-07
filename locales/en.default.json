@@ -188,7 +188,8 @@
       "taxes_included": "Taxes included.",
       "duties_included": "Duties included.",
       "duties_and_taxes_included": "Duties and taxes included.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "add": "Add"
     },
     "modal": {
       "label": "Media gallery"
@@ -293,13 +294,14 @@
       }
     },
     "cart": {
-      "title": "Your cart",
+      "title": "Shopping Bag",
       "caption": "Cart items",
       "remove_title": "Remove {{ title }}",
-      "estimated_total": "Estimated total",
+      "estimated_total": "Subtotal:",
       "new_estimated_total": "New estimated total",
       "note": "Order special instructions",
-      "checkout": "Check out",
+      "checkout": "Secure Checkout",
+      "return": "Easy 60-Day Returns",
       "empty": "Your cart is empty",
       "cart_error": "There was an error while updating your cart. Please try again.",
       "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart.",
@@ -322,7 +324,16 @@
       "login": {
         "title": "Have an account?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in</a> to check out faster."
-      }
+      },
+      "free_shipping_text": {
+        "free_standard_text": "Free Standard Shipping",
+        "free_express_text": "Free Express Shipping",
+        "standard_unlock": "to unlock Free Standard Shipping!",
+        "express_unlock": "to unlock Free Express Shipping!",
+        "shipping_message": "You have Free Express Shipping!"
+
+      },
+      "upsell_title": "You may also like"
     },
     "footer": {
       "payment": "Payment methods"
